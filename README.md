@@ -1,4 +1,4 @@
-# Mapa Inteligente
+# Mapa_UPCH
 
 Prototipo web de un mapa inteligente para orientar a estudiantes nuevos y docentes dentro de la sede SMP. Permite visualizar pabellones, consultar aulas por edificio, revisar disponibilidad, horarios, ubicacion y favoritos.
 
