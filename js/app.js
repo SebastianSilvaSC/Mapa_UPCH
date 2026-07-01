@@ -306,7 +306,7 @@ function room(code, status, x, y, w, h, type, capacity) {
     type,
     capacity,
     equipment: type.includes("Laboratorio") ? "PCs, Proyector, Pizarra" : "Proyector, Pizarra, AC",
-    image: "assets/images/aula-referencia-g101.png",
+    image: "assets/images/aula.png",
     schedule: buildSchedule(status)
   };
 }

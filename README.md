@@ -30,11 +30,11 @@ Prototipo web de un mapa inteligente para orientar a estudiantes nuevos y docent
 |   `-- app.js
 |-- assets/
 |   |-- images/
-|   |   |-- mapa-campus-smp.png
-|   |   `-- aula-referencia-g101.png
+|   |   |-- mapa_smp.png
+|   |   `-- aula.png
 |   `-- references/
-|       |-- referencia-mapa-campus.png
-|       `-- referencia-diseno-chatgpt.png
+|       |-- mapa.png
+|       `-- diseno.png
 |-- docs/
 |   `-- mapa-inteligente.pdf
 |-- README.md
