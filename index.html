@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mapa Inteligente</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="phone" aria-label="Prototipo de Mapa Inteligente">
+      <section class="app-screen">
+        <div class="status-bar" aria-hidden="true">
+          <span>9:41</span>
+          <div class="system-icons">
+            <span class="signal-bars"><i></i><i></i><i></i><i></i></span>
+            <i data-lucide="wifi"></i>
+            <span class="battery"><span></span></span>
+          </div>
+        </div>
+
+        <section id="mapView" class="view map-view active" aria-label="Mapa general del campus">
+          <header class="topbar">
+            <div class="title-block">
+              <h1>Mapa Inteligente</h1>
+              <p>SEDE SMP</p>
+            </div>
+          </header>
+
+          <form class="search-card" role="search" autocomplete="off">
+            <i data-lucide="search"></i>
+            <input id="searchInput" type="search" placeholder="Buscar salón, aula o edificio..." />
+            <button id="clearSearch" class="clear-search" type="button" aria-label="Limpiar búsqueda">
+              <i data-lucide="x"></i>
+            </button>
+            <div id="searchResults" class="search-results" aria-live="polite"></div>
+          </form>
+
+          <div class="filter-grid" aria-label="Filtros de mapa">
+            <button class="filter-button active available" type="button" data-filter="Disponibilidad">
+              <i data-lucide="clipboard-list"></i>
+              <span>Disponibilidad</span>
+            </button>
+            <button class="filter-button schedule" type="button" data-filter="Horario">
+              <i data-lucide="clock"></i>
+              <span>Horario</span>
+            </button>
+            <button class="filter-button location" type="button" data-filter="Ubicación">
+              <i data-lucide="map-pin"></i>
+              <span>Ubicación</span>
+            </button>
+          </div>
+
+          <section id="modePanel" class="mode-panel" aria-live="polite"></section>
+
+          <section class="map-panel" aria-label="Plano del campus">
+            <img src="assets/campus-map.png" alt="Plano de la sede SMP con pabellones y servicios" />
+            <button class="hotspot" type="button" style="--x: 49%; --y: 63%;" data-building="A" aria-label="Ver salones del Pabellón Central"></button>
+            <button class="hotspot" type="button" style="--x: 14%; --y: 88%;" data-building="B" aria-label="Ver salones del Pabellón Monge"></button>
+            <button class="hotspot" type="button" style="--x: 8%; --y: 68%;" data-building="C" aria-label="Ver salones del Pabellón Roger Guerra García"></button>
+            <button class="hotspot" type="button" style="--x: 18%; --y: 62%;" data-building="D" aria-label="Ver ambientes de Enfermería ETM"></button>
+            <button class="hotspot" type="button" style="--x: 20%; --y: 48%;" data-building="E" aria-label="Ver salones de V. Alzamora"></button>
+            <button class="hotspot" type="button" style="--x: 12%; --y: 34%;" data-building="F" aria-label="Ver salones del edificio WU"></button>
+            <button class="hotspot" type="button" style="--x: 21%; --y: 23%;" data-building="G" aria-label="Ver salones del Edificio G"></button>
+            <button class="hotspot" type="button" style="--x: 27%; --y: 8%;" data-building="H" aria-label="Ver ambientes de Veterinaria"></button>
+            <button class="hotspot" type="button" style="--x: 45%; --y: 14%;" data-building="I" aria-label="Ver salones de Biblioteca"></button>
+            <button class="hotspot" type="button" style="--x: 58%; --y: 14%;" data-building="J" aria-label="Ver salones de FASPA"></button>
+            <button class="hotspot" type="button" style="--x: 67%; --y: 14%;" data-building="K" aria-label="Ver salones de Medicina"></button>
+            <button class="hotspot" type="button" style="--x: 82%; --y: 26%;" data-building="L" aria-label="Ver salones del LID"></button>
+            <button class="hotspot" type="button" style="--x: 90%; --y: 64%;" data-building="M" aria-label="Ver ambientes del Centro Dental"></button>
+          </section>
+
+          <section class="building-section" aria-labelledby="buildingTitle">
+            <div class="section-heading">
+              <h2 id="buildingTitle">Explorar por edificio</h2>
+              <button id="showAll" type="button">Ver todos</button>
+            </div>
+            <div id="buildingList" class="building-list"></div>
+          </section>
+
+          <section class="nearby-section" aria-labelledby="nearbyTitle">
+            <div class="section-heading">
+              <h2 id="nearbyTitle">Salones visibles</h2>
+              <button id="showRooms" type="button">Ver todos</button>
+            </div>
+            <div id="nearbyRooms" class="nearby-list"></div>
+          </section>
+        </section>
+
+        <section id="buildingView" class="view detail-view" aria-label="Plano de salones por piso">
+          <header class="screen-header">
+            <button id="backToMap" class="icon-button" type="button" aria-label="Volver al mapa">
+              <i data-lucide="chevron-left"></i>
+            </button>
+            <h1 id="buildingScreenTitle">Edificio G - Aulas</h1>
+            <button id="buildingFavorite" class="icon-button favorite-button" type="button" aria-label="Guardar edificio" aria-pressed="false">
+              <i data-lucide="heart"></i>
+            </button>
+          </header>
+
+          <div id="floorTabs" class="floor-tabs" role="tablist" aria-label="Pisos del edificio"></div>
+
+          <section class="floor-card" aria-label="Plano del piso seleccionado">
+            <div id="floorPlan" class="floor-plan"></div>
+            <div class="legend-grid" aria-label="Estados de salones">
+              <span><i class="dot available-dot"></i>Disponible</span>
+              <span><i class="dot occupied-dot"></i>Ocupado</span>
+              <span><i class="dot soon-dot"></i>Próx. libre</span>
+              <span><i class="dot unavailable-dot"></i>No disponible</span>
+            </div>
+          </section>
+
+          <button id="floorInfoToggle" class="info-row" type="button">
+            <span>Información del piso</span>
+            <i data-lucide="chevron-down"></i>
+          </button>
+          <section id="floorInfoPanel" class="floor-info-panel" aria-live="polite"></section>
+
+          <section class="rooms-section" aria-labelledby="floorRoomsTitle">
+            <h2 id="floorRoomsTitle">Aulas en este piso</h2>
+            <div id="floorRoomList" class="floor-room-list"></div>
+          </section>
+        </section>
+
+        <section id="roomView" class="view detail-view" aria-label="Detalle del salón">
+          <header class="screen-header">
+            <button id="backToBuilding" class="icon-button" type="button" aria-label="Volver al edificio">
+              <i data-lucide="chevron-left"></i>
+            </button>
+            <h1 id="roomHeaderTitle">G-101</h1>
+            <button id="roomFavorite" class="icon-button favorite-button" type="button" aria-label="Guardar salón" aria-pressed="false">
+              <i data-lucide="heart"></i>
+            </button>
+          </header>
+
+          <section class="room-hero">
+            <img id="roomImage" src="assets/classroom-g101.png" alt="Foto de referencia del salón" />
+            <span id="roomStatusBadge" class="floating-status">Disponible</span>
+          </section>
+
+          <section class="room-summary">
+            <h2 id="roomTitle">G-101</h2>
+            <p id="roomType">Aula Teórica</p>
+            <ul class="room-meta">
+              <li><i data-lucide="users-round"></i><span id="roomCapacity">Capacidad: 40 personas</span></li>
+              <li><i data-lucide="building-2"></i><span id="roomLocation">Piso 1 - Edificio G (Aulas)</span></li>
+              <li><i data-lucide="projector"></i><span id="roomEquipment">Proyector, Pizarra, AC</span></li>
+            </ul>
+          </section>
+
+          <section class="schedule-card" aria-labelledby="scheduleTitle">
+            <div class="section-heading">
+              <h2 id="scheduleTitle">Horario de disponibilidad</h2>
+              <button type="button">Hoy</button>
+            </div>
+            <div id="scheduleList" class="schedule-list"></div>
+          </section>
+
+          <button id="showRoomOnPlan" class="primary-action" type="button">
+            <i data-lucide="scan-search"></i>
+            <span>Ver salón en el plano</span>
+          </button>
+        </section>
+
+        <nav class="bottom-nav" aria-label="Navegación principal">
+          <button class="nav-item active" type="button" data-nav="map">
+            <i data-lucide="map-pin"></i>
+            <span>Mapa</span>
+          </button>
+          <button class="nav-item" type="button" data-nav="search">
+            <i data-lucide="search"></i>
+            <span>Buscar</span>
+          </button>
+          <button class="nav-item" type="button" data-nav="schedule">
+            <i data-lucide="calendar-days"></i>
+            <span>Mis Horarios</span>
+          </button>
+          <button class="nav-item" type="button" data-nav="favorites">
+            <i data-lucide="heart"></i>
+            <span>Favoritos</span>
+          </button>
+          <button class="nav-item" type="button" data-nav="profile">
+            <i data-lucide="user-round"></i>
+            <span>Perfil</span>
+          </button>
+        </nav>
+      </section>
+    </main>
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
