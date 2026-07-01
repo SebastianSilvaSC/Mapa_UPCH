@@ -24,14 +24,22 @@ Prototipo web de un mapa inteligente para orientar a estudiantes nuevos y docent
 ```text
 .
 |-- index.html
-|-- styles.css
-|-- app.js
+|-- css/
+|   `-- styles.css
+|-- js/
+|   `-- app.js
 |-- assets/
-|   |-- campus-map.png
-|   `-- classroom-g101.png
-|-- Mapa inteligente.pdf
-|-- image (1).png
-`-- ChatGPT Image 30 abr 2026, 07_54_39 p.m.png
+|   |-- images/
+|   |   |-- campus-map.png
+|   |   `-- classroom-g101.png
+|   `-- references/
+|       |-- campus-reference.png
+|       `-- chatgpt-map-reference.png
+|-- docs/
+|   `-- mapa-inteligente.pdf
+|-- README.md
+|-- .gitignore
+`-- .gitattributes
 ```
 
 ## Como ejecutar
